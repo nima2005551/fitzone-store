@@ -96,12 +96,21 @@ const products=[
 {id:5,name:"مولتی‌ویتامین",cat:"سلامتی",desc:"مولتی‌ویتامین؛ مجوز و برچسب اصالت را بررسی کنید.",price:0,mark:"VIT",tag:""},
 {id:6,name:"آمینو اسید",cat:"سلامتی",desc:"مکمل آمینواسید؛ ترکیبات و هشدارهای مصرف را درج کنید.",price:0,mark:"AMINO",tag:""}
 ];
-let category="همه",cart={};
+let category="همه";
+let cart={};
+
+try {
+  cart = JSON.parse(
+    localStorage.getItem("fitzone-cart") || "{}"
+  );
+} catch(error) {
+  cart = {};
+  }
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 function renderProducts(){let q=document.getElementById('search').value.trim().toLowerCase();let list=products.filter(p=>(category==="همه"||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-visual">${p.tag?`<span class="tag">${p.tag}</span>`:""}<div class="pack" data-mark="${p.mark}"></div></div><div class="card-body"><span class="category">${p.cat}</span><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="card-foot"><div class="price">${p.price?fa(p.price)+" تومان":'استعلام قیمت'}</div><button class="add" onclick="addToCart(${p.id})">افزودن</button></div></div></article>`).join(''):'<div class="empty">محصولی پیدا نشد.</div>'}
 function setCategory(c,b){category=c;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts()}
 function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
-function updateCart(){let entries=Object.entries(cart);document.getElementById('cartCount').textContent=fa(entries.reduce((s,[id,n])=>s+n,0));document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${p.name}</b><br><span style="color:var(--muted)">قیمت: استعلام</span></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${fa(n)}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<p style="color:var(--muted)">سبد خالی است.</p>';document.getElementById('cartTotal').textContent='پس از استعلام قیمت'}
+function updateCart(){localStorage.setItem("fitzone-cart", JSON.stringify(cart));let entries=Object.entries(cart);document.getElementById('cartCount').textContent=fa(entries.reduce((s,[id,n])=>s+n,0));document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${p.name}</b><br><span style="color:var(--muted)">قیمت: استعلام</span></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${fa(n)}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<p style="color:var(--muted)">سبد خالی است.</p>';document.getElementById('cartTotal').textContent='پس از استعلام قیمت'}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
 function openCart(){document.getElementById('cartPanel').classList.add('open');updateCart()}function closeCart(){document.getElementById('cartPanel').classList.remove('open')}
 function sendOrder(){let entries=Object.entries(cart);if(!entries.length){alert('سبد انتخاب‌ها خالی است.');return}let lines=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `${p.name} - تعداد ${n}`}).join('%0A');let phone='989121234567';let msg='سلام، برای این محصولات درخواست استعلام موجودی و قیمت دارم:%0A'+lines;window.open('https://wa.me/'+phone+'?text='+msg,'_blank')}
