@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>فیت‌زون | فروشگاه مکمل ورزشی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b0f17;--panel:#121a27;--panel2:#182333;--text:#f4f7fb;--muted:#a9b5c5;--lime:#c5f36b;--line:#263346;--red:#ff5b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b0f17eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo b{color:var(--lime)}
+.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--lime)}
+.actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:12px;padding:10px 17px;font:inherit;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--lime);color:#10170a}.btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero{padding:64px 0 46px;background:radial-gradient(ellipse at 75% 15%,#334b2b55,transparent 42%),linear-gradient(130deg,#101827,#0b0f17 60%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:700;font-size:13px;background:#c5f36b15;border:1px solid #c5f36b44;padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:18px 0 12px;font-weight:900;letter-spacing:-1.5px}
+h1 span{color:var(--lime)}.hero p{color:var(--muted);max-width:570px;margin:0 0 25px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.hero-art{min-height:300px;border:1px solid #ffffff18;border-radius:28px;background:linear-gradient(145deg,#263a2c,#111a27 65%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #c5f36b44;border-radius:50%;width:260px;height:260px}
+.hero-art:after{width:340px;height:340px}
+.tub{position:relative;z-index:1;width:150px;height:205px;border-radius:22px 22px 30px 30px;background:linear-gradient(90deg,#202a35,#354453 45%,#17212b);box-shadow:0 25px 55px #0009;transform:rotate(-8deg);border:2px solid #607080}
+.tub:before{content:"";position:absolute;top:-18px;left:8px;right:8px;height:25px;border-radius:9px;background:#111923;border:2px solid #536170}
+.tub:after{content:"FIT\\A ZONE";white-space:pre;position:absolute;top:66px;left:0;right:0;text-align:center;font-weight:900;font-size:24px;line-height:1.15;color:var(--lime)}
+.tub small{position:absolute;top:125px;left:0;right:0;text-align:center;color:#fff;font-size:10px}
+.stats{display:flex;gap:28px;margin-top:30px;color:var(--muted);font-size:13px}.stats strong{display:block;color:white;font-size:19px}
+.section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section h2{font-size:28px;margin:0;font-weight:900}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:white;font:inherit;outline:none}
+.search:focus{border-color:var(--lime)}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.filter.active,.filter:hover{background:#c5f36b18;border-color:var(--lime);color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#71844e}
+.product-visual{height:190px;background:linear-gradient(140deg,#1d2b3b,#111a26);display:flex;align-items:center;justify-content:center;position:relative}
+.product-visual .pack{width:105px;height:135px;border-radius:15px 15px 22px 22px;background:linear-gradient(90deg,#303e4d,#687887 50%,#263341);box-shadow:0 15px 25px #0008;position:relative;border:1px solid #82909b}
+.pack:before{content:"";position:absolute;top:-12px;left:8px;right:8px;height:17px;border-radius:6px;background:#111923}
+.pack:after{content:attr(data-mark);white-space:pre;position:absolute;top:48px;left:0;right:0;text-align:center;color:var(--lime);font-size:13px;font-weight:900;line-height:1.3}
+.tag{position:absolute;top:13px;right:13px;background:#c5f36b;color:#111;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:800}
+.card-body{padding:16px}.category{color:var(--lime);font-size:12px;font-weight:700}.card h3{margin:4px 0;font-size:17px}.desc{font-size:12px;color:var(--muted);min-height:44px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.price{font-weight:900;font-size:15px}.price small{font-size:11px;color:var(--muted);font-weight:400}
+.add{background:var(--lime);color:#111;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.benefit{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:16px}.benefit b{display:block;margin-bottom:5px}.benefit p{margin:0;color:var(--muted);font-size:13px}
+.notice{border:1px solid #c5f36b55;background:#c5f36b0d;border-radius:14px;padding:15px 18px;color:#dce8ca;font-size:13px;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cart-panel{position:fixed;inset:0;background:#0009;z-index:30;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart{width:min(420px,100%);height:100%;background:#101824;padding:22px;overflow:auto;border-right:1px solid var(--line)}
+.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-head h3{margin:0}.close{background:transparent;color:white;border:0;font-size:26px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:var(--panel2);border:0;color:white;border-radius:6px;width:25px;height:25px;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;margin:20px 0}
+.modal-note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:240px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:540px){.grid,.benefits{grid-template-columns:1fr}.section-head{display:block}.stats{gap:16px}.hero{padding-top:42px}.nav{height:66px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><b>FIT</b>ZONE<span style="color:var(--lime)">.</span></a>
+<nav class="navlinks"><a href="#products">محصولات</a><a href="#why">چرا فیت‌زون؟</a><a href="#contact">ارتباط با ما</a></nav>
+<div class="actions"><button class="btn btn-ghost" onclick="openCart()">سبد خرید <span id="cartCount">۰</span></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="kicker">● انتخاب آگاهانه، تمرین قدرتمند</span>
+<h1>برای هدف‌هات<br><span>قوی‌تر انتخاب کن.</span></h1>
+<p>محصولات ورزشی و مکمل‌های منتخب را بررسی کن، مشخصات را بخوان و با آگاهی بیشتر انتخاب کن.</p>
+<div class="hero-cta"><a class="btn btn-primary" href="#products">مشاهده محصولات</a><a class="btn btn-ghost" href="#contact">تماس با فروشگاه</a></div>
+<div class="stats"><div><strong>محصولات منتخب</strong>تنوع کاربردی</div><div><strong>پشتیبانی</strong>پاسخ‌گویی به مشتریان</div><div><strong>خرید آگاهانه</strong>اطلاعات شفاف</div></div></div>
+<div class="hero-art"><div class="tub"><small>SPORT NUTRITION</small></div></div>
+</div></section>
+<section class="section" id="products"><div class="wrap">
+<div class="section-head"><div><h2>محصولات فروشگاه</h2><p>محصول موردنظرت را پیدا کن.</p></div></div>
+<div class="toolbar"><input id="search" class="search" placeholder="جست‌وجوی نام محصول..." oninput="renderProducts()">
+<div class="filters"><button class="filter active" data-cat="همه" onclick="setCategory('همه',this)">همه</button><button class="filter" data-cat="پروتئین" onclick="setCategory('پروتئین',this)">پروتئین</button><button class="filter" data-cat="کراتین" onclick="setCategory('کراتین',this)">کراتین</button><button class="filter" data-cat="گینر" onclick="setCategory('گینر',this)">گینر</button><button class="filter" data-cat="سلامتی" onclick="setCategory('سلامتی',this)">سلامتی</button></div></div>
+<div class="grid" id="productGrid"></div>
+<div class="notice">توجه: این قالب نمونه است. فروش اینترنتی مکمل‌های ورزشی در ایران تابع ضوابط سازمان غذا و دارو و مجوزهای مربوط است. پیش از فعال‌کردن دریافت وجه یا ثبت سفارش فروش، مجازبودن فعالیت و مسیر عرضه را از مرجع ذی‌صلاح استعلام کنید.</div>
+</div></section>
+<section class="section" id="why"><div class="wrap"><div class="section-head"><div><h2>تجربه خرید بهتر</h2><p>اطلاعات روشن، انتخاب راحت‌تر.</p></div></div>
+<div class="benefits"><div class="benefit"><b>مشخصات شفاف</b><p>اطلاعات، وزن و توضیحات هر کالا را پیش از انتخاب بررسی کن.</p></div><div class="benefit"><b>دسته‌بندی ساده</b><p>محصولات را بر اساس گروه و کاربرد پیدا کن.</p></div><div class="benefit"><b>پاسخ‌گویی</b><p>برای پرسش درباره موجودی و جزئیات محصول با فروشگاه ارتباط بگیر.</p></div></div></div></section>
+</main>
+<footer id="contact"><div class="wrap footer-row"><div><a class="logo" href="#"><b>FIT</b>ZONE.</a><div>فروشگاه مکمل و لوازم ورزشی</div></div><div>تلفن: ۰۹۱۲۱۲۳۴۵۶۷<br>این شماره نمونه است؛ با شماره خودت جایگزینش کن.</div><div>© تمامی حقوق برای فیت‌زون محفوظ است.</div></div></footer>
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart"><div class="cart-head"><h3>سبد انتخاب‌ها</h3><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-total"><span>جمع تقریبی</span><span id="cartTotal">۰ تومان</span></div><button class="btn btn-primary" style="width:100%" onclick="sendOrder()">ارسال درخواست در واتساپ</button><p class="modal-note">این دکمه صرفاً برای استعلام/درخواست اطلاعات است. برای استفاده واقعی، شماره واتساپ و وضعیت مجوز فروش را اصلاح کنید.</p></div></div>
+<script>
+const products=[
+{id:1,name:"پروتئین وی",cat:"پروتئین",desc:"پودر پروتئین وی؛ وزن و طعم را در مشخصات محصول وارد کنید.",price:0,mark:"WHEY",tag:"پرفروش"},
+{id:2,name:"کراتین مونوهیدرات",cat:"کراتین",desc:"کراتین مونوهیدرات؛ برند، وزن و اصالت کالا را درج کنید.",price:0,mark:"CREATINE",tag:""},
+{id:3,name:"گینر افزایش وزن",cat:"گینر",desc:"پودر گینر؛ ترکیبات و مقدار هر سروینگ را تکمیل کنید.",price:0,mark:"MASS",tag:""},
+{id:4,name:"پروتئین کازئین",cat:"پروتئین",desc:"پروتئین کازئین؛ اطلاعات دقیق محصول را اضافه کنید.",price:0,mark:"CASEIN",tag:""},
+{id:5,name:"مولتی‌ویتامین",cat:"سلامتی",desc:"مولتی‌ویتامین؛ مجوز و برچسب اصالت را بررسی کنید.",price:0,mark:"VIT",tag:""},
+{id:6,name:"آمینو اسید",cat:"سلامتی",desc:"مکمل آمینواسید؛ ترکیبات و هشدارهای مصرف را درج کنید.",price:0,mark:"AMINO",tag:""}
+];
+let category="همه",cart={};
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function renderProducts(){let q=document.getElementById('search').value.trim().toLowerCase();let list=products.filter(p=>(category==="همه"||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-visual">${p.tag?`<span class="tag">${p.tag}</span>`:""}<div class="pack" data-mark="${p.mark}"></div></div><div class="card-body"><span class="category">${p.cat}</span><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="card-foot"><div class="price">${p.price?fa(p.price)+" تومان":'استعلام قیمت'}</div><button class="add" onclick="addToCart(${p.id})">افزودن</button></div></div></article>`).join(''):'<div class="empty">محصولی پیدا نشد.</div>'}
+function setCategory(c,b){category=c;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts()}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+function updateCart(){let entries=Object.entries(cart);document.getElementById('cartCount').textContent=fa(entries.reduce((s,[id,n])=>s+n,0));document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${p.name}</b><br><span style="color:var(--muted)">قیمت: استعلام</span></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${fa(n)}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<p style="color:var(--muted)">سبد خالی است.</p>';document.getElementById('cartTotal').textContent='پس از استعلام قیمت'}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById('cartPanel').classList.add('open');updateCart()}function closeCart(){document.getElementById('cartPanel').classList.remove('open')}
+function sendOrder(){let entries=Object.entries(cart);if(!entries.length){alert('سبد انتخاب‌ها خالی است.');return}let lines=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `${p.name} - تعداد ${n}`}).join('%0A');let phone='989121234567';let msg='سلام، برای این محصولات درخواست استعلام موجودی و قیمت دارم:%0A'+lines;window.open('https://wa.me/'+phone+'?text='+msg,'_blank')}
+renderProducts();updateCart();
+</script>
+</body></html>
